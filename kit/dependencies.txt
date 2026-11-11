@@ -1,0 +1,12 @@
+@base-ui/react
+@fontsource-variable/inter
+class-variance-authority
+clsx
+cmdk
+lucide-react
+next-themes
+recharts
+shadcn
+sonner
+tailwind-merge
+tw-animate-css

@@ -1,0 +1,525 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "../styles/espresso.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Espresso skin: every shadcn role points at a frappe-ui semantic token (surface, ink, outline).
+ * Those tokens switch by themselves between light and dark, so one mapping serves both modes.
+ * The only value a project is expected to change is --brand (light) and its .dark twin.
+ */
+:root {
+  --radius: 0.5rem;
+
+  --background: var(--surface-base);
+  --foreground: var(--ink-gray-8);
+  --card: var(--surface-elevation-1);
+  --card-foreground: var(--ink-gray-8);
+  --popover: var(--surface-elevation-2);
+  --popover-foreground: var(--ink-gray-8);
+
+  /* Brand color, the one thing to change per project. Default: ink blue, white on it above 9:1.
+     Keep white text on it at 4.5:1 or more (check with scripts/contrast.py). */
+  --brand: oklch(0.36 0.1 262);
+  --brand-soft: oklch(0.95 0.025 262);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: var(--surface-gray-2);
+  --secondary-foreground: var(--ink-gray-8);
+  --muted: var(--surface-gray-2);
+  /* ink-gray-6, not 5: Espresso gray 5 falls under 4.5:1 on white. */
+  --muted-foreground: var(--ink-gray-6);
+  --accent: var(--surface-gray-2);
+  --accent-foreground: var(--ink-gray-8);
+  --destructive: var(--ink-red-7);
+
+  --border: var(--outline-gray-1);
+  --input: var(--outline-gray-2);
+  --ring: var(--outline-gray-3);
+
+  --chart-1: var(--surface-blue-6);
+  --chart-2: var(--surface-teal-6, var(--surface-green-6));
+  --chart-3: var(--surface-amber-6);
+  --chart-4: var(--surface-violet-6, var(--surface-purple-6));
+  --chart-5: var(--surface-pink-6, var(--surface-red-6));
+
+  --sidebar: var(--surface-sidebar);
+  --sidebar-foreground: var(--ink-gray-7);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: var(--surface-gray-3);
+  --sidebar-accent-foreground: var(--ink-gray-9);
+  --sidebar-border: var(--outline-gray-1);
+  --sidebar-ring: var(--outline-gray-3);
+}
+
+.dark {
+  --brand: oklch(0.72 0.12 262);
+  --brand-soft: oklch(0.3 0.06 262);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.18 0.03 262);
+  --sidebar: var(--surface-gray-1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", monospace;
+  --font-heading: var(--font-sans);
+
+  /* Espresso type scale, fixed: 11, 12, 13, 14, 16, 18, 20 px. */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 20px;
+
+  --shadow-xs: var(--elevation-sm);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+  --shadow-xl: var(--elevation-xl);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Espresso state colors, for pills and indicators. */
+  --color-ink-gray-5: var(--ink-gray-5);
+  --color-ink-gray-6: var(--ink-gray-6);
+  --color-ink-gray-9: var(--ink-gray-9);
+  --color-surface-gray-1: var(--surface-gray-1);
+  --color-surface-gray-2: var(--surface-gray-2);
+  --color-surface-gray-3: var(--surface-gray-3);
+  --color-surface-green-2: var(--surface-green-2);
+  --color-ink-green-8: var(--ink-green-8);
+  --color-surface-amber-2: var(--surface-amber-2);
+  --color-ink-amber-8: var(--ink-amber-8);
+  --color-surface-red-2: var(--surface-red-2);
+  --color-ink-red-8: var(--ink-red-8);
+  --color-surface-blue-2: var(--surface-blue-2);
+  --color-ink-blue-8: var(--ink-blue-8);
+  --color-surface-violet-2: var(--surface-violet-2);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-surface-green-6: var(--surface-green-6);
+  --color-surface-amber-6: var(--surface-amber-6);
+  --color-surface-red-6: var(--surface-red-6);
+  --color-surface-blue-6: var(--surface-blue-6);
+  --color-surface-violet-6: var(--surface-violet-6);
+  --color-ink-violet-7: var(--ink-violet-7);
+  --color-ink-violet-8: var(--ink-violet-8);
+
+  /* Every Espresso hue as a utility class (bg-surface-red-7, text-ink-blue-8...). */
+  --color-ink-amber-1: var(--ink-amber-1);
+  --color-ink-amber-2: var(--ink-amber-2);
+  --color-ink-amber-3: var(--ink-amber-3);
+  --color-ink-amber-4: var(--ink-amber-4);
+  --color-ink-amber-5: var(--ink-amber-5);
+  --color-ink-amber-6: var(--ink-amber-6);
+  --color-ink-amber-7: var(--ink-amber-7);
+  --color-ink-amber-9: var(--ink-amber-9);
+  --color-ink-blue-1: var(--ink-blue-1);
+  --color-ink-blue-2: var(--ink-blue-2);
+  --color-ink-blue-3: var(--ink-blue-3);
+  --color-ink-blue-4: var(--ink-blue-4);
+  --color-ink-blue-5: var(--ink-blue-5);
+  --color-ink-blue-6: var(--ink-blue-6);
+  --color-ink-blue-7: var(--ink-blue-7);
+  --color-ink-blue-9: var(--ink-blue-9);
+  --color-ink-cyan-1: var(--ink-cyan-1);
+  --color-ink-cyan-2: var(--ink-cyan-2);
+  --color-ink-cyan-3: var(--ink-cyan-3);
+  --color-ink-cyan-4: var(--ink-cyan-4);
+  --color-ink-cyan-5: var(--ink-cyan-5);
+  --color-ink-cyan-6: var(--ink-cyan-6);
+  --color-ink-cyan-7: var(--ink-cyan-7);
+  --color-ink-cyan-8: var(--ink-cyan-8);
+  --color-ink-cyan-9: var(--ink-cyan-9);
+  --color-ink-gray-1: var(--ink-gray-1);
+  --color-ink-gray-2: var(--ink-gray-2);
+  --color-ink-gray-3: var(--ink-gray-3);
+  --color-ink-gray-4: var(--ink-gray-4);
+  --color-ink-gray-7: var(--ink-gray-7);
+  --color-ink-gray-8: var(--ink-gray-8);
+  --color-ink-green-1: var(--ink-green-1);
+  --color-ink-green-2: var(--ink-green-2);
+  --color-ink-green-3: var(--ink-green-3);
+  --color-ink-green-4: var(--ink-green-4);
+  --color-ink-green-5: var(--ink-green-5);
+  --color-ink-green-6: var(--ink-green-6);
+  --color-ink-green-7: var(--ink-green-7);
+  --color-ink-green-9: var(--ink-green-9);
+  --color-ink-orange-1: var(--ink-orange-1);
+  --color-ink-orange-2: var(--ink-orange-2);
+  --color-ink-orange-3: var(--ink-orange-3);
+  --color-ink-orange-4: var(--ink-orange-4);
+  --color-ink-orange-5: var(--ink-orange-5);
+  --color-ink-orange-6: var(--ink-orange-6);
+  --color-ink-orange-7: var(--ink-orange-7);
+  --color-ink-orange-8: var(--ink-orange-8);
+  --color-ink-orange-9: var(--ink-orange-9);
+  --color-ink-pink-1: var(--ink-pink-1);
+  --color-ink-pink-2: var(--ink-pink-2);
+  --color-ink-pink-3: var(--ink-pink-3);
+  --color-ink-pink-4: var(--ink-pink-4);
+  --color-ink-pink-5: var(--ink-pink-5);
+  --color-ink-pink-6: var(--ink-pink-6);
+  --color-ink-pink-7: var(--ink-pink-7);
+  --color-ink-pink-8: var(--ink-pink-8);
+  --color-ink-pink-9: var(--ink-pink-9);
+  --color-ink-purple-1: var(--ink-purple-1);
+  --color-ink-purple-2: var(--ink-purple-2);
+  --color-ink-purple-3: var(--ink-purple-3);
+  --color-ink-purple-4: var(--ink-purple-4);
+  --color-ink-purple-5: var(--ink-purple-5);
+  --color-ink-purple-6: var(--ink-purple-6);
+  --color-ink-purple-7: var(--ink-purple-7);
+  --color-ink-purple-8: var(--ink-purple-8);
+  --color-ink-purple-9: var(--ink-purple-9);
+  --color-ink-red-1: var(--ink-red-1);
+  --color-ink-red-2: var(--ink-red-2);
+  --color-ink-red-3: var(--ink-red-3);
+  --color-ink-red-4: var(--ink-red-4);
+  --color-ink-red-5: var(--ink-red-5);
+  --color-ink-red-6: var(--ink-red-6);
+  --color-ink-red-7: var(--ink-red-7);
+  --color-ink-red-9: var(--ink-red-9);
+  --color-ink-teal-1: var(--ink-teal-1);
+  --color-ink-teal-2: var(--ink-teal-2);
+  --color-ink-teal-3: var(--ink-teal-3);
+  --color-ink-teal-4: var(--ink-teal-4);
+  --color-ink-teal-5: var(--ink-teal-5);
+  --color-ink-teal-6: var(--ink-teal-6);
+  --color-ink-teal-7: var(--ink-teal-7);
+  --color-ink-teal-8: var(--ink-teal-8);
+  --color-ink-teal-9: var(--ink-teal-9);
+  --color-ink-violet-1: var(--ink-violet-1);
+  --color-ink-violet-2: var(--ink-violet-2);
+  --color-ink-violet-3: var(--ink-violet-3);
+  --color-ink-violet-4: var(--ink-violet-4);
+  --color-ink-violet-5: var(--ink-violet-5);
+  --color-ink-violet-6: var(--ink-violet-6);
+  --color-ink-violet-9: var(--ink-violet-9);
+  --color-ink-yellow-1: var(--ink-yellow-1);
+  --color-ink-yellow-2: var(--ink-yellow-2);
+  --color-ink-yellow-3: var(--ink-yellow-3);
+  --color-ink-yellow-4: var(--ink-yellow-4);
+  --color-ink-yellow-5: var(--ink-yellow-5);
+  --color-ink-yellow-6: var(--ink-yellow-6);
+  --color-ink-yellow-7: var(--ink-yellow-7);
+  --color-ink-yellow-8: var(--ink-yellow-8);
+  --color-ink-yellow-9: var(--ink-yellow-9);
+  --color-outline-amber-1: var(--outline-amber-1);
+  --color-outline-amber-10: var(--outline-amber-10);
+  --color-outline-amber-2: var(--outline-amber-2);
+  --color-outline-amber-3: var(--outline-amber-3);
+  --color-outline-amber-4: var(--outline-amber-4);
+  --color-outline-amber-5: var(--outline-amber-5);
+  --color-outline-amber-6: var(--outline-amber-6);
+  --color-outline-amber-7: var(--outline-amber-7);
+  --color-outline-amber-8: var(--outline-amber-8);
+  --color-outline-amber-9: var(--outline-amber-9);
+  --color-outline-blue-1: var(--outline-blue-1);
+  --color-outline-blue-10: var(--outline-blue-10);
+  --color-outline-blue-2: var(--outline-blue-2);
+  --color-outline-blue-3: var(--outline-blue-3);
+  --color-outline-blue-4: var(--outline-blue-4);
+  --color-outline-blue-5: var(--outline-blue-5);
+  --color-outline-blue-6: var(--outline-blue-6);
+  --color-outline-blue-7: var(--outline-blue-7);
+  --color-outline-blue-8: var(--outline-blue-8);
+  --color-outline-blue-9: var(--outline-blue-9);
+  --color-outline-cyan-1: var(--outline-cyan-1);
+  --color-outline-cyan-10: var(--outline-cyan-10);
+  --color-outline-cyan-2: var(--outline-cyan-2);
+  --color-outline-cyan-3: var(--outline-cyan-3);
+  --color-outline-cyan-4: var(--outline-cyan-4);
+  --color-outline-cyan-5: var(--outline-cyan-5);
+  --color-outline-cyan-6: var(--outline-cyan-6);
+  --color-outline-cyan-7: var(--outline-cyan-7);
+  --color-outline-cyan-8: var(--outline-cyan-8);
+  --color-outline-cyan-9: var(--outline-cyan-9);
+  --color-outline-gray-1: var(--outline-gray-1);
+  --color-outline-gray-2: var(--outline-gray-2);
+  --color-outline-gray-3: var(--outline-gray-3);
+  --color-outline-gray-4: var(--outline-gray-4);
+  --color-outline-gray-5: var(--outline-gray-5);
+  --color-outline-gray-6: var(--outline-gray-6);
+  --color-outline-gray-7: var(--outline-gray-7);
+  --color-outline-gray-8: var(--outline-gray-8);
+  --color-outline-gray-9: var(--outline-gray-9);
+  --color-outline-green-1: var(--outline-green-1);
+  --color-outline-green-10: var(--outline-green-10);
+  --color-outline-green-2: var(--outline-green-2);
+  --color-outline-green-3: var(--outline-green-3);
+  --color-outline-green-4: var(--outline-green-4);
+  --color-outline-green-5: var(--outline-green-5);
+  --color-outline-green-6: var(--outline-green-6);
+  --color-outline-green-7: var(--outline-green-7);
+  --color-outline-green-8: var(--outline-green-8);
+  --color-outline-green-9: var(--outline-green-9);
+  --color-outline-orange-1: var(--outline-orange-1);
+  --color-outline-orange-10: var(--outline-orange-10);
+  --color-outline-orange-2: var(--outline-orange-2);
+  --color-outline-orange-3: var(--outline-orange-3);
+  --color-outline-orange-4: var(--outline-orange-4);
+  --color-outline-orange-5: var(--outline-orange-5);
+  --color-outline-orange-6: var(--outline-orange-6);
+  --color-outline-orange-7: var(--outline-orange-7);
+  --color-outline-orange-8: var(--outline-orange-8);
+  --color-outline-orange-9: var(--outline-orange-9);
+  --color-outline-pink-1: var(--outline-pink-1);
+  --color-outline-pink-10: var(--outline-pink-10);
+  --color-outline-pink-2: var(--outline-pink-2);
+  --color-outline-pink-3: var(--outline-pink-3);
+  --color-outline-pink-4: var(--outline-pink-4);
+  --color-outline-pink-5: var(--outline-pink-5);
+  --color-outline-pink-6: var(--outline-pink-6);
+  --color-outline-pink-7: var(--outline-pink-7);
+  --color-outline-pink-8: var(--outline-pink-8);
+  --color-outline-pink-9: var(--outline-pink-9);
+  --color-outline-purple-1: var(--outline-purple-1);
+  --color-outline-purple-10: var(--outline-purple-10);
+  --color-outline-purple-2: var(--outline-purple-2);
+  --color-outline-purple-3: var(--outline-purple-3);
+  --color-outline-purple-4: var(--outline-purple-4);
+  --color-outline-purple-5: var(--outline-purple-5);
+  --color-outline-purple-6: var(--outline-purple-6);
+  --color-outline-purple-7: var(--outline-purple-7);
+  --color-outline-purple-8: var(--outline-purple-8);
+  --color-outline-purple-9: var(--outline-purple-9);
+  --color-outline-red-1: var(--outline-red-1);
+  --color-outline-red-10: var(--outline-red-10);
+  --color-outline-red-2: var(--outline-red-2);
+  --color-outline-red-3: var(--outline-red-3);
+  --color-outline-red-4: var(--outline-red-4);
+  --color-outline-red-5: var(--outline-red-5);
+  --color-outline-red-6: var(--outline-red-6);
+  --color-outline-red-7: var(--outline-red-7);
+  --color-outline-red-8: var(--outline-red-8);
+  --color-outline-red-9: var(--outline-red-9);
+  --color-outline-teal-1: var(--outline-teal-1);
+  --color-outline-teal-10: var(--outline-teal-10);
+  --color-outline-teal-2: var(--outline-teal-2);
+  --color-outline-teal-3: var(--outline-teal-3);
+  --color-outline-teal-4: var(--outline-teal-4);
+  --color-outline-teal-5: var(--outline-teal-5);
+  --color-outline-teal-6: var(--outline-teal-6);
+  --color-outline-teal-7: var(--outline-teal-7);
+  --color-outline-teal-8: var(--outline-teal-8);
+  --color-outline-teal-9: var(--outline-teal-9);
+  --color-outline-violet-1: var(--outline-violet-1);
+  --color-outline-violet-10: var(--outline-violet-10);
+  --color-outline-violet-2: var(--outline-violet-2);
+  --color-outline-violet-3: var(--outline-violet-3);
+  --color-outline-violet-4: var(--outline-violet-4);
+  --color-outline-violet-5: var(--outline-violet-5);
+  --color-outline-violet-6: var(--outline-violet-6);
+  --color-outline-violet-7: var(--outline-violet-7);
+  --color-outline-violet-8: var(--outline-violet-8);
+  --color-outline-violet-9: var(--outline-violet-9);
+  --color-outline-yellow-1: var(--outline-yellow-1);
+  --color-outline-yellow-10: var(--outline-yellow-10);
+  --color-outline-yellow-2: var(--outline-yellow-2);
+  --color-outline-yellow-3: var(--outline-yellow-3);
+  --color-outline-yellow-4: var(--outline-yellow-4);
+  --color-outline-yellow-5: var(--outline-yellow-5);
+  --color-outline-yellow-6: var(--outline-yellow-6);
+  --color-outline-yellow-7: var(--outline-yellow-7);
+  --color-outline-yellow-8: var(--outline-yellow-8);
+  --color-outline-yellow-9: var(--outline-yellow-9);
+  --color-surface-amber-1: var(--surface-amber-1);
+  --color-surface-amber-10: var(--surface-amber-10);
+  --color-surface-amber-3: var(--surface-amber-3);
+  --color-surface-amber-4: var(--surface-amber-4);
+  --color-surface-amber-5: var(--surface-amber-5);
+  --color-surface-amber-7: var(--surface-amber-7);
+  --color-surface-amber-8: var(--surface-amber-8);
+  --color-surface-amber-9: var(--surface-amber-9);
+  --color-surface-blue-1: var(--surface-blue-1);
+  --color-surface-blue-10: var(--surface-blue-10);
+  --color-surface-blue-3: var(--surface-blue-3);
+  --color-surface-blue-4: var(--surface-blue-4);
+  --color-surface-blue-5: var(--surface-blue-5);
+  --color-surface-blue-7: var(--surface-blue-7);
+  --color-surface-blue-8: var(--surface-blue-8);
+  --color-surface-blue-9: var(--surface-blue-9);
+  --color-surface-cyan-1: var(--surface-cyan-1);
+  --color-surface-cyan-10: var(--surface-cyan-10);
+  --color-surface-cyan-2: var(--surface-cyan-2);
+  --color-surface-cyan-3: var(--surface-cyan-3);
+  --color-surface-cyan-4: var(--surface-cyan-4);
+  --color-surface-cyan-5: var(--surface-cyan-5);
+  --color-surface-cyan-6: var(--surface-cyan-6);
+  --color-surface-cyan-7: var(--surface-cyan-7);
+  --color-surface-cyan-8: var(--surface-cyan-8);
+  --color-surface-cyan-9: var(--surface-cyan-9);
+  --color-surface-gray-10: var(--surface-gray-10);
+  --color-surface-gray-4: var(--surface-gray-4);
+  --color-surface-gray-5: var(--surface-gray-5);
+  --color-surface-gray-6: var(--surface-gray-6);
+  --color-surface-gray-7: var(--surface-gray-7);
+  --color-surface-gray-8: var(--surface-gray-8);
+  --color-surface-gray-9: var(--surface-gray-9);
+  --color-surface-green-1: var(--surface-green-1);
+  --color-surface-green-10: var(--surface-green-10);
+  --color-surface-green-3: var(--surface-green-3);
+  --color-surface-green-4: var(--surface-green-4);
+  --color-surface-green-5: var(--surface-green-5);
+  --color-surface-green-7: var(--surface-green-7);
+  --color-surface-green-8: var(--surface-green-8);
+  --color-surface-green-9: var(--surface-green-9);
+  --color-surface-orange-1: var(--surface-orange-1);
+  --color-surface-orange-10: var(--surface-orange-10);
+  --color-surface-orange-2: var(--surface-orange-2);
+  --color-surface-orange-3: var(--surface-orange-3);
+  --color-surface-orange-4: var(--surface-orange-4);
+  --color-surface-orange-5: var(--surface-orange-5);
+  --color-surface-orange-6: var(--surface-orange-6);
+  --color-surface-orange-7: var(--surface-orange-7);
+  --color-surface-orange-8: var(--surface-orange-8);
+  --color-surface-orange-9: var(--surface-orange-9);
+  --color-surface-pink-1: var(--surface-pink-1);
+  --color-surface-pink-10: var(--surface-pink-10);
+  --color-surface-pink-2: var(--surface-pink-2);
+  --color-surface-pink-3: var(--surface-pink-3);
+  --color-surface-pink-4: var(--surface-pink-4);
+  --color-surface-pink-5: var(--surface-pink-5);
+  --color-surface-pink-6: var(--surface-pink-6);
+  --color-surface-pink-7: var(--surface-pink-7);
+  --color-surface-pink-8: var(--surface-pink-8);
+  --color-surface-pink-9: var(--surface-pink-9);
+  --color-surface-purple-1: var(--surface-purple-1);
+  --color-surface-purple-10: var(--surface-purple-10);
+  --color-surface-purple-2: var(--surface-purple-2);
+  --color-surface-purple-3: var(--surface-purple-3);
+  --color-surface-purple-4: var(--surface-purple-4);
+  --color-surface-purple-5: var(--surface-purple-5);
+  --color-surface-purple-6: var(--surface-purple-6);
+  --color-surface-purple-7: var(--surface-purple-7);
+  --color-surface-purple-8: var(--surface-purple-8);
+  --color-surface-purple-9: var(--surface-purple-9);
+  --color-surface-red-1: var(--surface-red-1);
+  --color-surface-red-10: var(--surface-red-10);
+  --color-surface-red-3: var(--surface-red-3);
+  --color-surface-red-4: var(--surface-red-4);
+  --color-surface-red-5: var(--surface-red-5);
+  --color-surface-red-7: var(--surface-red-7);
+  --color-surface-red-8: var(--surface-red-8);
+  --color-surface-red-9: var(--surface-red-9);
+  --color-surface-teal-1: var(--surface-teal-1);
+  --color-surface-teal-10: var(--surface-teal-10);
+  --color-surface-teal-2: var(--surface-teal-2);
+  --color-surface-teal-3: var(--surface-teal-3);
+  --color-surface-teal-4: var(--surface-teal-4);
+  --color-surface-teal-5: var(--surface-teal-5);
+  --color-surface-teal-6: var(--surface-teal-6);
+  --color-surface-teal-7: var(--surface-teal-7);
+  --color-surface-teal-8: var(--surface-teal-8);
+  --color-surface-teal-9: var(--surface-teal-9);
+  --color-surface-violet-1: var(--surface-violet-1);
+  --color-surface-violet-10: var(--surface-violet-10);
+  --color-surface-violet-3: var(--surface-violet-3);
+  --color-surface-violet-4: var(--surface-violet-4);
+  --color-surface-violet-5: var(--surface-violet-5);
+  --color-surface-violet-7: var(--surface-violet-7);
+  --color-surface-violet-8: var(--surface-violet-8);
+  --color-surface-violet-9: var(--surface-violet-9);
+  --color-surface-yellow-1: var(--surface-yellow-1);
+  --color-surface-yellow-10: var(--surface-yellow-10);
+  --color-surface-yellow-2: var(--surface-yellow-2);
+  --color-surface-yellow-3: var(--surface-yellow-3);
+  --color-surface-yellow-4: var(--surface-yellow-4);
+  --color-surface-yellow-5: var(--surface-yellow-5);
+  --color-surface-yellow-6: var(--surface-yellow-6);
+  --color-surface-yellow-7: var(--surface-yellow-7);
+  --color-surface-yellow-8: var(--surface-yellow-8);
+  --color-surface-yellow-9: var(--surface-yellow-9);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-weight: 420;
+    letter-spacing: 0.01em;
+  }
+  ::selection {
+    background: var(--surface-blue-2);
+    color: var(--ink-gray-9);
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-default);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* A grid without declared columns gets one column that can shrink: otherwise the implicit
+     column grows to its content and a truncated text overflows the page on a phone.
+     grid-cols-* utilities (utilities layer) still win. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid > * {
+    min-width: 0;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--outline-gray-2) transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
