@@ -33,7 +33,7 @@ export function TasksSection() {
         <h2 className="text-xl tracking-tight">Tasks</h2>
         <div className="flex items-center gap-2">
           <Select defaultValue="today">
-            <SelectTrigger className="w-30">
+            <SelectTrigger aria-label="Task period" className="w-30">
               <SelectValue placeholder="Today" />
             </SelectTrigger>
             <SelectContent>

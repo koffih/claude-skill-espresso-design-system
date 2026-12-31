@@ -58,6 +58,7 @@ export function Chat({ conversations }: ChatProps) {
         />
         <div
           aria-hidden={!showContact}
+          inert={!showContact}
           className={cn(
             "hidden overflow-hidden border-l transition-colors duration-300 lg:block",
             !showContact && "pointer-events-none border-l-transparent",

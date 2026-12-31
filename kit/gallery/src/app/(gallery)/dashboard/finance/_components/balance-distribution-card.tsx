@@ -100,7 +100,7 @@ export function BalanceDistributionCard() {
         <CardTitle className="font-normal">Account Allocation</CardTitle>
         <CardAction>
           <Select onValueChange={(value) => { if (value !== null) (((value) => setCurrency(value as Currency)) as (value: string) => void)(value as string) }} value={currency}>
-            <SelectTrigger className="w-36" size="sm">
+            <SelectTrigger aria-label="Currency" className="w-36" size="sm">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

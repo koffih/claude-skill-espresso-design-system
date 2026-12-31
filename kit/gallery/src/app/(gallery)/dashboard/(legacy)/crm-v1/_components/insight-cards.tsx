@@ -121,22 +121,10 @@ export function InsightCards() {
                   dataKey="name"
                   position="insideLeft"
                   offset={8}
-                  className="fill-white! text-xs"
-                />
-                <LabelList
-                  dataKey="actual"
-                  position="insideRight"
-                  offset={8}
-                  className="fill-white! text-xs tabular-nums"
+                  className="fill-ink-gray-9! text-xs"
                 />
               </Bar>
               <Bar stackId="a" dataKey="remaining" fill="var(--color-remaining)" radius={[0, 6, 6, 0]}>
-                <LabelList
-                  dataKey="remaining"
-                  position="insideRight"
-                  offset={8}
-                  className="fill-white! text-xs tabular-nums"
-                />
               </Bar>
             </BarChart>
           </ChartContainer>

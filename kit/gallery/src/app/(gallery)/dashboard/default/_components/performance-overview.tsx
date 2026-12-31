@@ -240,7 +240,7 @@ export function PerformanceOverview() {
         </CardDescription>
         <CardAction className="flex flex-wrap items-center gap-2 @max-[540px]/card:col-start-1 @max-[540px]/card:row-span-1 @max-[540px]/card:row-start-3 @max-[540px]/card:justify-self-start">
           <Select defaultValue="quarter">
-            <SelectTrigger size="sm" className="w-28">
+            <SelectTrigger aria-label="Period" size="sm" className="w-28">
               <SelectValue placeholder="3 months" />
             </SelectTrigger>
             <SelectContent>
@@ -252,7 +252,7 @@ export function PerformanceOverview() {
           </Select>
 
           <Select defaultValue="all">
-            <SelectTrigger size="sm" className="w-36">
+            <SelectTrigger aria-label="Segment" size="sm" className="w-36">
               <SelectValue placeholder="All segments" />
             </SelectTrigger>
             <SelectContent>

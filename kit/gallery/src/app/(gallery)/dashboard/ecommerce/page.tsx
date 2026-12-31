@@ -28,7 +28,7 @@ export default function Page() {
 
         <div className="flex flex-wrap items-end justify-end gap-2 lg:w-fit">
           <Select defaultValue="this-month">
-            <SelectTrigger className="w-34" id="ecommerce-period" size="sm">
+            <SelectTrigger aria-label="Period" className="w-34" id="ecommerce-period" size="sm">
               <SelectValue placeholder="This Month" />
             </SelectTrigger>
             <SelectContent>
@@ -42,7 +42,7 @@ export default function Page() {
           </Select>
 
           <Select defaultValue="all-channels">
-            <SelectTrigger className="w-40" id="ecommerce-channel" size="sm">
+            <SelectTrigger aria-label="Channel" className="w-40" id="ecommerce-channel" size="sm">
               <SelectValue placeholder="All Channels" />
             </SelectTrigger>
             <SelectContent>
@@ -58,7 +58,7 @@ export default function Page() {
 
           <Separator orientation="vertical" />
 
-          <Button size="icon-sm" variant="outline">
+          <Button aria-label="Settings" size="icon-sm" variant="outline">
             <Settings2 />
           </Button>
         </div>

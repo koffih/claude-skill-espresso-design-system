@@ -63,7 +63,7 @@ export function PatientMonitoring({ patients }: PatientMonitoringProps) {
             className={cn(
               "min-h-9 rounded-none border-x-0 border-t-0 pr-32",
               hasActiveAlarm
-                ? "border-outline-amber-5 bg-surface-amber-6 text-ink-amber-8"
+                ? "border-outline-amber-5 bg-surface-amber-2 text-ink-amber-8"
                 : "border-border bg-muted text-foreground",
             )}
             variant="default"

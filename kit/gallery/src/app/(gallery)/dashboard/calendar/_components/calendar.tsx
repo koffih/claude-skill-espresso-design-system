@@ -61,7 +61,7 @@ export function Calendar() {
 
         <div className="flex flex-wrap items-center gap-2">
           <Select value={selectedCalendar} onValueChange={(value) => { if (value !== null) ((setSelectedCalendar) as (value: string) => void)(value as string) }}>
-            <SelectTrigger className="w-full sm:w-44">
+            <SelectTrigger aria-label="Calendar" className="w-full sm:w-44">
               <CalendarIcon />
               <SelectValue />
             </SelectTrigger>
@@ -76,13 +76,13 @@ export function Calendar() {
             </SelectContent>
           </Select>
           <ButtonGroup>
-            <Button size="icon" variant="outline" onClick={() => controller.prev()}>
+            <Button aria-label="Previous" size="icon" variant="outline" onClick={() => controller.prev()}>
               <ChevronLeft />
             </Button>
             <Button variant="outline" onClick={() => controller.today()}>
               Today
             </Button>
-            <Button size="icon" variant="outline" onClick={() => controller.next()}>
+            <Button aria-label="Next" size="icon" variant="outline" onClick={() => controller.next()}>
               <ChevronRight />
             </Button>
           </ButtonGroup>
@@ -92,7 +92,7 @@ export function Calendar() {
               controller.changeView(value);
             }) as (value: string) => void)(value as string) }}
           >
-            <SelectTrigger>
+            <SelectTrigger aria-label="Calendar view">
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="end">

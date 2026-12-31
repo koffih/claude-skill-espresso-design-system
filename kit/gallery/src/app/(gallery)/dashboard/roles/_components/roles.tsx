@@ -136,7 +136,7 @@ export function Roles({ roles }: { roles: Role[] }) {
                       table.setPageIndex(0);
                     }) as (value: string) => void)(value as string) }}
                   >
-                    <SelectTrigger size="sm">
+                    <SelectTrigger aria-label="Type" size="sm">
                       <span className="text-muted-foreground">Type:</span>
                       <SelectValue placeholder="All" />
                     </SelectTrigger>
@@ -156,7 +156,7 @@ export function Roles({ roles }: { roles: Role[] }) {
                       table.setPageIndex(0);
                     }) as (value: string) => void)(value as string) }}
                   >
-                    <SelectTrigger size="sm">
+                    <SelectTrigger aria-label="Owner" size="sm">
                       <span className="text-muted-foreground">Owner:</span>
                       <SelectValue placeholder="All" />
                     </SelectTrigger>
@@ -178,7 +178,7 @@ export function Roles({ roles }: { roles: Role[] }) {
                       table.setPageIndex(0);
                     }) as (value: string) => void)(value as string) }}
                   >
-                    <SelectTrigger size="sm">
+                    <SelectTrigger aria-label="Status" size="sm">
                       <span className="text-muted-foreground">Status:</span>
                       <SelectValue placeholder="All" />
                     </SelectTrigger>

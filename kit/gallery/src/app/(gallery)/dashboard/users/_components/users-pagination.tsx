@@ -46,7 +46,7 @@ export function UsersPagination({ table }: { table: ReactTable<DataTableFeatures
               Rows per page
             </Label>
             <Select value={rowsPerPage} onValueChange={(value) => { if (value !== null) (((value) => table.setPageSize(Number(value))) as (value: string) => void)(value as string) }}>
-              <SelectTrigger size="sm" className="w-20" id="users-rows-per-page">
+              <SelectTrigger aria-label="Rows per page" size="sm" className="w-20" id="users-rows-per-page">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent side="top">

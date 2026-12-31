@@ -45,7 +45,7 @@ export function CashFlowOverview() {
         <CardDescription>Monthly income and expenses with net cash impact.</CardDescription>
         <CardAction>
           <Select defaultValue="this-year">
-            <SelectTrigger size="sm" className="w-37">
+            <SelectTrigger aria-label="Select period" size="sm" className="w-37">
               <SelectValue placeholder="Select period" />
             </SelectTrigger>
             <SelectContent>

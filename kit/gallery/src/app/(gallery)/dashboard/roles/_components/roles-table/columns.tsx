@@ -110,7 +110,7 @@ export const rolesColumns: ColumnDef<DataTableFeatures, Role>[] = [
 
       return (
         <DropdownMenu>
-          <DropdownMenuTrigger  render={<Button variant="ghost" size="icon-sm" />}>
+          <DropdownMenuTrigger aria-label="More actions"  render={<Button variant="ghost" size="icon-sm" />}>
               <MoreVertical />
             </DropdownMenuTrigger>
           <DropdownMenuContent className="w-48" align="end">

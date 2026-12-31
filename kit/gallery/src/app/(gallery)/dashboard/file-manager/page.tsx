@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FolderPlus, Grid2X2, List, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { LinkButton } from "@/components/ui/link-button";
 
 import { type FileManagerView, files, folders } from "./_components/data";
 import { FileGridView } from "./_components/file-grid-view";
@@ -44,16 +44,20 @@ export default async function Page({ searchParams }: PageProps) {
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-lg font-medium">All files</h2>
-          <ToggleGroup  variant="outline" size="sm" spacing={0} value={[activeView]} aria-label="File view">
-            <ToggleGroupItem value="grid" render={<Link href="?view=grid" prefetch={false} replace scroll={false} />}>
-                <Grid2X2 />
-                Grid View
-              </ToggleGroupItem>
-            <ToggleGroupItem value="list" render={<Link href="?view=list" prefetch={false} replace scroll={false} />}>
-                <List />
-                List View
-              </ToggleGroupItem>
-          </ToggleGroup>
+          <div role="group" aria-label="File view" className="flex gap-1">
+            {(["grid", "list"] as const).map((view) => (
+              <LinkButton
+                key={view}
+                href={`?view=${view}`}
+                size="sm"
+                variant={activeView === view ? "secondary" : "ghost"}
+                aria-current={activeView === view ? "true" : undefined}
+              >
+                {view === "grid" ? <Grid2X2 /> : <List />}
+                {view === "grid" ? "Grid View" : "List View"}
+              </LinkButton>
+            ))}
+          </div>
         </div>
         {activeView === "list" ? <FileListView files={files} /> : <FileGridView files={files} />}
       </div>

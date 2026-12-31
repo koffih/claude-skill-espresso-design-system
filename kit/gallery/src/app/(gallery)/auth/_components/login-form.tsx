@@ -74,7 +74,7 @@ export function LoginForm() {
           name="remember"
           render={({ field, fieldState }) => (
             <Field orientation="horizontal" data-invalid={fieldState.invalid}>
-              <Checkbox
+              <Checkbox aria-label="Select item"
                 id="login-remember"
                 name={field.name}
                 checked={field.value}

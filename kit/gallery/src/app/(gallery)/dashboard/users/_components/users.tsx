@@ -118,7 +118,7 @@ export function Users({ users }: { users: UserRow[] }) {
         <div className="flex flex-wrap items-center justify-between gap-3 px-4">
           <div className="flex flex-wrap items-center gap-3">
             <Select value={roleFilter} onValueChange={(value) => { if (value !== null) (((value) => setColumnSelectFilter("role", value)) as (value: string) => void)(value as string) }}>
-              <SelectTrigger size="sm">
+              <SelectTrigger aria-label="Role" size="sm">
                 <span className="text-muted-foreground">Role:</span>
                 <SelectValue />
               </SelectTrigger>
@@ -134,7 +134,7 @@ export function Users({ users }: { users: UserRow[] }) {
             </Select>
 
             <Select value={teamFilter} onValueChange={(value) => { if (value !== null) (((value) => setColumnSelectFilter("team", value)) as (value: string) => void)(value as string) }}>
-              <SelectTrigger size="sm">
+              <SelectTrigger aria-label="Team" size="sm">
                 <span className="text-muted-foreground">Team:</span>
                 <SelectValue />
               </SelectTrigger>
@@ -150,7 +150,7 @@ export function Users({ users }: { users: UserRow[] }) {
             </Select>
 
             <Select value={statusFilter} onValueChange={(value) => { if (value !== null) (((value) => setColumnSelectFilter("status", value)) as (value: string) => void)(value as string) }}>
-              <SelectTrigger size="sm">
+              <SelectTrigger aria-label="Status" size="sm">
                 <span className="text-muted-foreground">Status:</span>
                 <SelectValue />
               </SelectTrigger>
@@ -167,7 +167,7 @@ export function Users({ users }: { users: UserRow[] }) {
           </div>
 
           <Select value={workspaceFilter} onValueChange={(value) => { if (value !== null) (((value) => setColumnSelectFilter("workspace", value)) as (value: string) => void)(value as string) }}>
-            <SelectTrigger size="sm">
+            <SelectTrigger aria-label="Workspace" size="sm">
               <span className="text-muted-foreground">Workspace:</span>
               <SelectValue />
             </SelectTrigger>

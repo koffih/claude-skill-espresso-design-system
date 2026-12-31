@@ -45,6 +45,7 @@ export function ChatConversationList({ conversations, onSelectConversation, clas
           <Button
             variant="ghost"
             size="icon-sm"
+            aria-label="Show or hide the folders"
             onClick={toggleSidebar}
             className="[&_svg]:transition-transform [&_svg]:duration-300"
           >
@@ -54,7 +55,7 @@ export function ChatConversationList({ conversations, onSelectConversation, clas
           <h1 className="text-xl leading-none font-medium">Inbox</h1>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon-sm">
+          <Button aria-label="Filter" variant="ghost" size="icon-sm">
             <Filter />
           </Button>
         </div>

@@ -81,7 +81,7 @@ export function TaskCard({
               <span className="leading-none">Progress</span>
               <span className="leading-none tabular-nums">{task.progress}%</span>
             </div>
-            <Progress value={task.progress} />
+            <Progress aria-label="Progress" value={task.progress} />
           </div>
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between gap-3">

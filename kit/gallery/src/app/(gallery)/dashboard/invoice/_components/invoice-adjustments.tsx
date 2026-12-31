@@ -22,7 +22,7 @@ export function InvoiceAdjustments() {
             <Field className="gap-1">
               <FieldLabel className="text-xs">Tax</FieldLabel>
               <Select value={field.value} onValueChange={(value) => { if (value !== null) ((field.onChange) as (value: string) => void)(value as string) }}>
-                <SelectTrigger className="h-10 w-full">
+                <SelectTrigger aria-label="Select tax" className="h-10 w-full">
                   <SelectValue placeholder="Select tax" />
                 </SelectTrigger>
                 <SelectContent>
@@ -47,7 +47,7 @@ export function InvoiceAdjustments() {
               <Field className="gap-1">
                 <FieldLabel className="text-xs">Discount</FieldLabel>
                 <Select value={field.value} onValueChange={(value) => { if (value !== null) ((field.onChange) as (value: string) => void)(value as string) }}>
-                  <SelectTrigger className="h-10 w-full">
+                  <SelectTrigger aria-label="Discount type" className="h-10 w-full">
                     <SelectValue placeholder="Discount type" />
                   </SelectTrigger>
                   <SelectContent>

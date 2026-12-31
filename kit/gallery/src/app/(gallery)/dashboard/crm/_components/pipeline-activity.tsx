@@ -44,7 +44,7 @@ export function PipelineActivity() {
           <CardTitle>Qualified Lead Flow</CardTitle>
           <CardAction>
             <Select defaultValue="last-12-months">
-              <SelectTrigger size="sm" className="min-w-40">
+              <SelectTrigger aria-label="Select range" size="sm" className="min-w-40">
                 <SelectValue placeholder="Select range" />
               </SelectTrigger>
               <SelectContent>
@@ -132,7 +132,7 @@ export function PipelineActivity() {
                 </div>
 
                 <div className="flex flex-col gap-2 pt-0.5">
-                  <Progress
+                  <Progress aria-label="Progress"
                     value={discoveryProgress}
                     className="bg-chart-2/12 *:data-[slot='progress-indicator']:bg-chart-2 h-2.5"
                   />

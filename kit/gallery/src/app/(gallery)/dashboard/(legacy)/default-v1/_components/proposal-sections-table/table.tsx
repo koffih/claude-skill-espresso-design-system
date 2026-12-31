@@ -116,7 +116,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
           View
         </Label>
         <Select value={activeView} onValueChange={(value) => { if (value !== null) (((value) => setActiveView(value as ViewOption)) as (value: string) => void)(value as string) }}>
-          <SelectTrigger className="flex w-fit @4xl/main:hidden" size="sm" id="view-selector">
+          <SelectTrigger aria-label="Select a view" className="flex w-fit @4xl/main:hidden" size="sm" id="view-selector">
             <SelectValue placeholder="Select a view" />
           </SelectTrigger>
           <SelectContent>
@@ -166,7 +166,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
           </DropdownMenu>
           <Button variant="outline" size="sm">
             <PlusIcon data-icon="inline-start" />
-            <span className="hidden lg:inline">Add Section</span>
+            <span className="sr-only lg:not-sr-only">Add Section</span>
           </Button>
         </div>
       </div>
@@ -224,7 +224,7 @@ export function ProposalSectionsTable({ data: initialData }: { data: ProposalSec
                   table.setPageSize(Number(value));
                 }) as (value: string) => void)(value as string) }}
               >
-                <SelectTrigger size="sm" className="w-20" id="rows-per-page">
+                <SelectTrigger aria-label="Rows per page" size="sm" className="w-20" id="rows-per-page">
                   <SelectValue placeholder={table.state.pagination.pageSize} />
                 </SelectTrigger>
                 <SelectContent side="top">

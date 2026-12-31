@@ -96,7 +96,7 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
               <Field>
                 <FieldLabel htmlFor="product-category">Category</FieldLabel>
                 <Select value={category} onValueChange={(value) => { if (value !== null) (((value) => setCategory(value as Category)) as (value: string) => void)(value as string) }}>
-                  <SelectTrigger id="product-category" className="w-full">
+                  <SelectTrigger aria-label="Category" id="product-category" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -113,7 +113,7 @@ export function ProductForm({ product, products, onClose, onSave }: ProductFormP
               <Field>
                 <FieldLabel htmlFor="product-status">Status</FieldLabel>
                 <Select value={status} onValueChange={(value) => { if (value !== null) (((value) => setStatus(value as ProductStatus)) as (value: string) => void)(value as string) }}>
-                  <SelectTrigger id="product-status" className="w-full">
+                  <SelectTrigger aria-label="Status" id="product-status" className="w-full">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

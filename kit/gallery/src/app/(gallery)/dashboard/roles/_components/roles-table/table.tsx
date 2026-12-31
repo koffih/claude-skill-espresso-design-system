@@ -149,7 +149,7 @@ export function RolesTable({ table }: { table: ReactTable<DataTableFeatures, Rol
               table.setPageSize(Number(v));
             }) as (value: string) => void)(value as string) }}
           >
-            <SelectTrigger size="sm" className="w-32">
+            <SelectTrigger aria-label="Rows per page" size="sm" className="w-32">
               <SelectValue />
             </SelectTrigger>
             <SelectContent align="end" side="top">

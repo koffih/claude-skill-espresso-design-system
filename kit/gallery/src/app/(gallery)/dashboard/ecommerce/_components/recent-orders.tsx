@@ -90,7 +90,7 @@ export function RecentOrders() {
           <Button aria-label="Download orders" size="icon-sm" variant="outline">
             <Download />
           </Button>
-          <Button size="icon-sm" variant="outline">
+          <Button aria-label="More actions" size="icon-sm" variant="outline">
             <MoreHorizontal />
           </Button>
         </CardAction>
@@ -117,7 +117,7 @@ export function RecentOrders() {
             ))}
           </ToggleGroup>
 
-          <Button
+          <Button aria-label="Sort"
             size="icon-sm"
             variant="outline"
             onClick={() => table.getColumn("date")?.toggleSorting(table.getColumn("date")?.getIsSorted() === "asc")}
@@ -170,6 +170,7 @@ export function RecentOrders() {
             <PaginationContent className="gap-1.5">
               <PaginationItem>
                 <PaginationPrevious
+                  aria-disabled={!table.getCanPreviousPage()}
                   className={!table.getCanPreviousPage() ? "pointer-events-none opacity-50" : undefined}
                   href="#"
                   onClick={(event) => {
@@ -204,6 +205,7 @@ export function RecentOrders() {
               ) : null}
               <PaginationItem>
                 <PaginationNext
+                  aria-disabled={!table.getCanNextPage()}
                   className={!table.getCanNextPage() ? "pointer-events-none opacity-50" : undefined}
                   href="#"
                   onClick={(event) => {

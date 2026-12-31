@@ -163,7 +163,7 @@ export function AddProductDrawer() {
                     <Field data-invalid={fieldState.invalid}>
                       <FieldLabel htmlFor="add-product-category">Category</FieldLabel>
                       <Select name={field.name} value={field.value} onValueChange={(value) => { if (value !== null) ((field.onChange) as (value: string) => void)(value as string) }}>
-                        <SelectTrigger
+                        <SelectTrigger aria-label="Choose an option"
                           id="add-product-category"
                           ref={field.ref}
                           onBlur={field.onBlur}
@@ -196,7 +196,7 @@ export function AddProductDrawer() {
                     <Field data-invalid={fieldState.invalid}>
                       <FieldLabel htmlFor="add-product-status">Status</FieldLabel>
                       <Select name={field.name} value={field.value} onValueChange={(value) => { if (value !== null) ((field.onChange) as (value: string) => void)(value as string) }}>
-                        <SelectTrigger
+                        <SelectTrigger aria-label="Choose an option"
                           id="add-product-status"
                           ref={field.ref}
                           onBlur={field.onBlur}

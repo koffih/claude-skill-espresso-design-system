@@ -135,7 +135,7 @@ export function ShipmentList({ shipments, selectedShipmentId, onSelectShipment }
       <CardHeader>
         <CardTitle className="text-xl font-normal">Shipments</CardTitle>
         <CardAction>
-          <Button size="icon-sm" variant="ghost">
+          <Button aria-label="Filters" size="icon-sm" variant="ghost">
             <SlidersHorizontal />
           </Button>
         </CardAction>

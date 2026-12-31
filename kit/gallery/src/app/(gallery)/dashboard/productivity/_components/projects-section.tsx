@@ -43,7 +43,7 @@ export function ProjectsSection() {
         <h2 className="text-xl tracking-tight">Projects</h2>
         <div className="flex items-center gap-2">
           <Select defaultValue="active">
-            <SelectTrigger className="w-28">
+            <SelectTrigger aria-label="Project status" className="w-28">
               <SelectValue placeholder="Active" />
             </SelectTrigger>
             <SelectContent>
@@ -79,7 +79,7 @@ export function ProjectsSection() {
               <div className="flex flex-col gap-1">
                 <div className="text-sm leading-none">{project.description}</div>
                 <div className="flex items-center gap-3">
-                  <Progress value={project.progress} className="h-2" />
+                  <Progress aria-label="Progress" value={project.progress} className="h-2" />
                   <span className="shrink-0 text-sm">{project.progress}%</span>
                 </div>
               </div>

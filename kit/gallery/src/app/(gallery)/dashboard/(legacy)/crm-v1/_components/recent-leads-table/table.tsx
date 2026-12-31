@@ -106,7 +106,7 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
             </DropdownMenu>
             <Button variant="outline" size="sm">
               <Download data-icon="inline-start" />
-              <span className="hidden lg:inline">Export</span>
+              <span className="sr-only lg:not-sr-only">Export</span>
             </Button>
           </div>
         </CardAction>
@@ -162,7 +162,7 @@ export function RecentLeadsTable({ data }: { data: RecentLeadRow[] }) {
                   table.setPageSize(Number(value));
                 }) as (value: string) => void)(value as string) }}
               >
-                <SelectTrigger size="sm" className="w-20" id="recent-leads-rows-per-page">
+                <SelectTrigger aria-label="Rows per page" size="sm" className="w-20" id="recent-leads-rows-per-page">
                   <SelectValue placeholder={table.state.pagination.pageSize} />
                 </SelectTrigger>
                 <SelectContent side="top">

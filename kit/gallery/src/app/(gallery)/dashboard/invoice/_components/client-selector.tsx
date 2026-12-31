@@ -41,7 +41,7 @@ export function ClientSelector() {
                   }
                 }) as (value: string) => void)(value as string) }}
               >
-                <SelectTrigger className="w-full data-[size=default]:h-auto">
+                <SelectTrigger aria-label="Select client" className="w-full data-[size=default]:h-auto">
                   <SelectValue placeholder="Select client">
                     <div className="flex items-center gap-1.5">
                       <Avatar className="after:rounded-md">

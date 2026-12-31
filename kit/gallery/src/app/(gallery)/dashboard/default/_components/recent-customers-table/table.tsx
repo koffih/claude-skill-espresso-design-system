@@ -272,7 +272,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
                 table.setPageSize(Number(value));
               }) as (value: string) => void)(value as string) }}
             >
-              <SelectTrigger size="sm" className="w-20" id="recent-customers-rows-per-page">
+              <SelectTrigger aria-label="Rows per page" size="sm" className="w-20" id="recent-customers-rows-per-page">
                 <SelectValue placeholder={table.state.pagination.pageSize} />
               </SelectTrigger>
               <SelectContent side="top">

@@ -79,7 +79,7 @@ export function QuickActions() {
               const Icon = shortcut.icon;
               return (
                 <div key={shortcut.id} className="flex flex-col items-center gap-2.5">
-                  <Button variant="outline" className="size-12 rounded-full">
+                  <Button aria-label={shortcut.label} variant="outline" className="size-12 rounded-full">
                     <Icon className="size-5" />
                   </Button>
                   <span className="text-muted-foreground text-center text-xs">{shortcut.label}</span>

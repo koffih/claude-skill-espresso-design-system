@@ -58,7 +58,7 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
             >
               92% Complete
             </Badge>
-            <Badge className="rounded-sm bg-surface-green-6 text-white" variant="default">
+            <Badge className="rounded-sm bg-surface-green-2 text-ink-green-8" variant="default">
               <BadgeCheck data-icon="inline-start" />
               Verified
             </Badge>

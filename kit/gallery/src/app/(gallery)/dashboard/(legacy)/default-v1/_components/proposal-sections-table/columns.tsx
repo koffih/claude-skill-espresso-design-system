@@ -157,7 +157,7 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
               <div className="flex flex-col gap-3">
                 <Label htmlFor="type">Type</Label>
                 <Select defaultValue={item.type}>
-                  <SelectTrigger id="type" className="w-full">
+                  <SelectTrigger aria-label="Select a type" id="type" className="w-full">
                     <SelectValue placeholder="Select a type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -177,7 +177,7 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
               <div className="flex flex-col gap-3">
                 <Label htmlFor="status">Status</Label>
                 <Select defaultValue={item.status}>
-                  <SelectTrigger id="status" className="w-full">
+                  <SelectTrigger aria-label="Select a status" id="status" className="w-full">
                     <SelectValue placeholder="Select a status" />
                   </SelectTrigger>
                   <SelectContent>
@@ -203,7 +203,7 @@ function ProposalSectionDetailViewer({ item }: { item: ProposalSectionsRow }) {
             <div className="flex flex-col gap-3">
               <Label htmlFor="reviewer">Reviewer</Label>
               <Select defaultValue={item.reviewer}>
-                <SelectTrigger id="reviewer" className="w-full">
+                <SelectTrigger aria-label="Select a reviewer" id="reviewer" className="w-full">
                   <SelectValue placeholder="Select a reviewer" />
                 </SelectTrigger>
                 <SelectContent>
@@ -362,7 +362,7 @@ export const proposalSectionsColumns: ColumnDef<DataTableFeatures, ProposalSecti
             Reviewer
           </Label>
           <Select>
-            <SelectTrigger
+            <SelectTrigger aria-label="Assign reviewer"
               id={`${row.original.id}-reviewer`}
               className="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate"
               size="sm"

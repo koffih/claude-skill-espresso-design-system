@@ -53,7 +53,7 @@ export function ProjectEnvironments({ group }: { group: InfrastructureGroup }) {
             Add Environment
           </Button>
           <DropdownMenu>
-            <DropdownMenuTrigger  render={<Button variant="outline" size="icon-sm" />}>
+            <DropdownMenuTrigger aria-label="More actions"  render={<Button variant="outline" size="icon-sm" />}>
                 <EllipsisVertical />
               </DropdownMenuTrigger>
             <DropdownMenuContent className="w-40" align="end">
@@ -208,7 +208,7 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
               </TableCell>
               <TableCell className="text-right">
                 <DropdownMenu>
-                  <DropdownMenuTrigger  render={<Button variant="ghost" size="icon-sm" className="-mr-2" />}>
+                  <DropdownMenuTrigger aria-label="Square terminal"  render={<Button variant="ghost" size="icon-sm" className="-mr-2" />}>
                       <SquareTerminal />
                     </DropdownMenuTrigger>
                   <DropdownMenuContent className="w-40" align="end">

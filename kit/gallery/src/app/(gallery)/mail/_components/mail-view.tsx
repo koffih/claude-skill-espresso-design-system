@@ -223,13 +223,13 @@ export function MailView({ mail, onClose }: MailDisplayProps) {
                 </InputGroupAddon>
                 <InputGroupInput className="text-xs" placeholder={`Reply ${mail.from.name}...`} />
                 <InputGroupAddon className="gap-1" align="inline-end">
-                  <InputGroupButton variant="ghost">
+                  <InputGroupButton aria-label="Smile" variant="ghost">
                     <Smile />
                   </InputGroupButton>
-                  <InputGroupButton variant="ghost">
+                  <InputGroupButton aria-label="Paperclip" variant="ghost">
                     <Paperclip />
                   </InputGroupButton>
-                  <InputGroupButton variant="ghost">
+                  <InputGroupButton aria-label="Send" variant="ghost">
                     <Send />
                   </InputGroupButton>
                 </InputGroupAddon>

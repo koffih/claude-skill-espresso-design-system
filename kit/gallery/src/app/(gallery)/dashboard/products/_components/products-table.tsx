@@ -146,7 +146,7 @@ export function ProductsTable({
                 table.setPageIndex(0);
               }) as (value: string) => void)(value as string) }}
             >
-              <SelectTrigger id="products-page-size" size="sm" className="w-16">
+              <SelectTrigger aria-label="Rows per page" id="products-page-size" size="sm" className="w-16">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent side="top">

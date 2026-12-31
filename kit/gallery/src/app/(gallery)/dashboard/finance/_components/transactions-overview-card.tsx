@@ -78,7 +78,7 @@ export function TransactionsOverviewCard() {
         <CardTitle className="font-normal">Spending Overview</CardTitle>
         <CardAction>
           <Select defaultValue="weekly">
-            <SelectTrigger className="w-28" size="sm">
+            <SelectTrigger aria-label="Period" className="w-28" size="sm">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

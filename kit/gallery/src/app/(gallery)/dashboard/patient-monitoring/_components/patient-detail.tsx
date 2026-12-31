@@ -80,7 +80,7 @@ export function PatientDetail({ hasActiveAlarm, patient }: PatientDetailProps) {
         <TraceRow calibration="mmHg" kind="arterial" label="ART" patient={patient} />
       </div>
 
-      <dl className="xl:grid xl:grid-rows-6">
+      <div className="xl:grid xl:grid-rows-6">
         <NumericVital
           color={hasActiveAlarm ? "text-ink-amber-8 " : "text-ink-green-8 "}
           label="HR"
@@ -117,7 +117,7 @@ export function PatientDetail({ hasActiveAlarm, patient }: PatientDetailProps) {
           value={patient.arterialPressure}
         />
         <NumericVital color="text-foreground" label="Temp" limits="36.0–38.0" unit="°C" value={patient.temperature} />
-      </dl>
+      </div>
     </div>
   );
 }

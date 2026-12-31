@@ -142,7 +142,7 @@ export function KanbanTable({
                 table.setPageIndex(0);
               }) as (value: string) => void)(value as string) }}
             >
-              <SelectTrigger id="kanban-page-size" size="sm" className="w-16">
+              <SelectTrigger aria-label="Rows per page" id="kanban-page-size" size="sm" className="w-16">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent side="top">

@@ -22,10 +22,10 @@ export function InfrastructureHeader() {
           <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
             <span className="text-muted-foreground text-sm whitespace-nowrap">Last updated: 30s ago</span>
             <div className="flex items-center gap-2">
-              <Button variant="outline" size="icon-sm">
+              <Button aria-label="Refresh" variant="outline" size="icon-sm">
                 <RefreshCw />
               </Button>
-              <Button variant="outline" size="icon-sm">
+              <Button aria-label="Settings" variant="outline" size="icon-sm">
                 <Settings data-icon="inline-start" />
               </Button>
             </div>

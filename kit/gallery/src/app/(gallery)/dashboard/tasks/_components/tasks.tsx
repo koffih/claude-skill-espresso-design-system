@@ -138,7 +138,7 @@ export function Tasks({ data }: TasksProps) {
                 table.setPageSize(Number(value));
               }) as (value: string) => void)(value as string) }}
             >
-              <SelectTrigger className="h-8 w-18">
+              <SelectTrigger aria-label="Rows per page" className="h-8 w-18">
                 <SelectValue placeholder={table.state.pagination.pageSize} />
               </SelectTrigger>
               <SelectContent side="top">

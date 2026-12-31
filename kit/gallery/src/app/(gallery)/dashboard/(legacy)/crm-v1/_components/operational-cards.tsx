@@ -63,7 +63,7 @@ export function OperationalCards() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Progress value={region.percentage} />
+                  <Progress aria-label="Progress" value={region.percentage} />
                   <span className="text-muted-foreground text-xs font-medium tabular-nums">{region.percentage}%</span>
                 </div>
               </div>
@@ -88,7 +88,7 @@ export function OperationalCards() {
             {actionItems.map((item) => (
               <li key={item.id} className="space-y-2 rounded-md border px-3 py-2">
                 <div className="flex items-center gap-2">
-                  <Checkbox defaultChecked={item.checked} />
+                  <Checkbox aria-label="Select item" defaultChecked={item.checked} />
                   <span className="text-sm font-medium">{item.title}</span>
                   <span
                     className={cn(

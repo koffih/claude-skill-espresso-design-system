@@ -150,7 +150,7 @@ export function AccountActivityTable() {
           <div className="flex items-center gap-2">
             <Label htmlFor="activity-page-size">Rows per page</Label>
             <Select value={`${pagination.pageSize}`} onValueChange={(value) => { if (value !== null) (((value) => table.setPageSize(Number(value))) as (value: string) => void)(value as string) }}>
-              <SelectTrigger id="activity-page-size" size="sm" className="w-16">
+              <SelectTrigger aria-label="Rows per page" id="activity-page-size" size="sm" className="w-16">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent side="top">

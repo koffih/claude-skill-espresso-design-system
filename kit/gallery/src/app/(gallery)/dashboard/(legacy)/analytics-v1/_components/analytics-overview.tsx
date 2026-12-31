@@ -220,6 +220,7 @@ function RiskViewSelect() {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger  render={<Button variant="outline"
           role="combobox"
+          aria-label="Choose a view"
           aria-controls={listId}
           aria-expanded={open}
           className="w-54 justify-between" />}>
@@ -324,7 +325,7 @@ function FilterToggle({
 }) {
   return (
     <div className="flex cursor-pointer items-center gap-2">
-      <Checkbox id={id} checked={checked} onCheckedChange={(value) => onCheckedChange(Boolean(value))} />
+      <Checkbox aria-label="Select item" id={id} checked={checked} onCheckedChange={(value) => onCheckedChange(Boolean(value))} />
       <Label htmlFor={id} className="cursor-pointer text-sm font-normal">
         {label}
       </Label>
