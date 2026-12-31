@@ -5,7 +5,28 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "@/lib/utils"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 
-const Select = SelectPrimitive.Root
+// Base UI shows the raw value in the trigger unless it gets an `items` map. Build it from the
+// SelectItem children, so <SelectValue /> shows the label the user picked.
+function itemsOf(children: React.ReactNode, out: Record<string, React.ReactNode> = {}) {
+  React.Children.forEach(children, (child) => {
+    if (!React.isValidElement<{ value?: unknown; children?: React.ReactNode }>(child)) return
+    if (typeof child.props.value === "string" && child.props.children !== undefined) out[String(child.props.value)] = child.props.children
+    else itemsOf(child.props.children, out)
+  })
+  return out
+}
+
+function Select<Value, Multiple extends boolean | undefined = false>({
+  items,
+  children,
+  ...props
+}: SelectPrimitive.Root.Props<Value, Multiple>) {
+  return (
+    <SelectPrimitive.Root items={items ?? itemsOf(children)} {...props}>
+      {children}
+    </SelectPrimitive.Root>
+  )
+}
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (

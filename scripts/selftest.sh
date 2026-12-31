@@ -3,13 +3,14 @@
 # every kit component imported on one page, production build.
 #
 #   scripts/selftest.sh            build only, exit 0 if the build passes
+#   GALLERY=1 scripts/selftest.sh  same with the gallery screens (apply.sh --gallery)
 #   KEEP=1 scripts/selftest.sh     keep the test app and print its path (to run or screenshot it)
 #
 # Needs node 20+, npm and network access to the npm registry.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-NEXT_VERSION="${NEXT_VERSION:-16.4.4}"
+NEXT_VERSION="${NEXT_VERSION:-16.5.3}"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/espresso-selftest.XXXXXX")"
 [ "${KEEP:-0}" = 1 ] || trap 'rm -rf "$WORK"' EXIT
 cd "$WORK"
@@ -21,10 +22,11 @@ cd app
 rm -f src/app/page.tsx  # the example dashboard serves /
 
 echo "== apply the kit"
-"$HERE/scripts/apply.sh" . --examples --force
+"$HERE/scripts/apply.sh" . --examples ${GALLERY:+--gallery} --force
 
 echo "== install the kit packages"
-npm install --no-audit --no-fund $(cat "$HERE/kit/dependencies.txt") >/dev/null
+npm install --no-audit --no-fund $(cat "$HERE/kit/dependencies.txt") ${GALLERY:+$(cat "$HERE/kit/gallery/dependencies.txt")} >/dev/null
+[ -z "${GALLERY:-}" ] || sed -i 's/cacheComponents: true/cacheComponents: false/; /partialPrefetching/d' next.config.ts
 # Recharts needs react-is on the exact React version, or charts crash in production.
 npm install --no-audit --no-fund "react-is@$(node -p 'require("react/package.json").version')" >/dev/null
 node -e '

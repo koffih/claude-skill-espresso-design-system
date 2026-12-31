@@ -16,6 +16,7 @@ Everything needed is in this folder:
 | `kit/src/components/ui/` | 40 shadcn components (style base-nova, Base UI), plus `link-button` |
 | `kit/src/components/shell/` | app frame: `AppShell`, `AppSidebar`, `CommandSearch`, `AccountMenu`, `PageHeader`, `StatusPill`, `StatTile`, `ProgressRing`, `SectionCard`, `Providers`, `navigation.ts` |
 | `kit/examples/app/` | root layout, admin layout, demo dashboard, `/style-guide` page |
+| `kit/gallery/` | 38 ready screens ported from next-shadcn-admin-dashboard: dashboards, mail, chat, calendar, kanban, invoice, point of sale, users, sign-in |
 | `kit/dependencies.txt` | npm packages the kit needs |
 | `scripts/apply.sh` | copies the kit into a project, keeps existing files unless `--force` |
 | `scripts/contrast.py` | WCAG contrast of a brand color against its text |
@@ -47,6 +48,7 @@ Tell the owner which path and why in one sentence, then go on.
 1. **Dry run.** `"$SKILL_DIR/scripts/apply.sh" <project> --dry-run` lists what would be added and what already exists and differs.
 2. **Apply.** Same command without `--dry-run`. Add `--examples` for a new admin (frame, dashboard, style guide). Existing files are **kept** and listed: merge those by hand, never with `--force` on a project that has its own work (see `references/integration.md`, "Merging globals.css" and "Existing shadcn components").
 3. **Packages.** Install what `apply.sh` prints, then `react-is` at the exact React version with the override (`"overrides": { "react-is": "$react-is" }`), or Recharts crashes in production.
+   **The gallery** (`--gallery`, implies `--examples`): use it when the owner wants ready screens to start from, or ask for one screen and copy its folder from `kit/gallery/src/app/(gallery)/` with the components it imports. Also install `kit/gallery/dependencies.txt` and set `cacheComponents: false`. All data is made up and lives beside each screen; sign-in forms authenticate nothing. On an existing app, copy screen by screen rather than the whole gallery. Map of the screens: `references/gallery.md`.
 4. **Brand color.** Ask for it or take it from the existing logo. Set `--brand` (light) and its `.dark` twin in `globals.css`, then check both:
    `python3 "$SKILL_DIR/scripts/contrast.py" "<brand>" "#ffffff"` and the dark pair against `--primary-foreground`. Both must print 4.5:1 or more; darken or lighten the L of the oklch value until they do.
 5. **Wire the frame.** Root layout wraps `{children}` in `<Providers>` and imports `globals.css`; the admin layout uses `<AppShell sidebar={<AppSidebar .../>} search={<CommandSearch .../>}>`. The menu lives in `components/shell/navigation.ts` (icons are functions and cannot be passed from a server layout to a client component). `onSignOut` can be a server action.
@@ -95,4 +97,5 @@ The project builds with its own bundler, the built CSS holds Espresso utilities,
 
 ## Credits
 
+Gallery screens ported from [next-shadcn-admin-dashboard](https://github.com/arhamkhnz/next-shadcn-admin-dashboard) (MIT, Mohammed Arham Khan).
 Tokens from [frappe-ui](https://github.com/frappe/frappe-ui) (MIT, Frappe Technologies). Components from [shadcn/ui](https://ui.shadcn.com) (MIT) on [Base UI](https://base-ui.com) (MIT). See `THIRD_PARTY_NOTICES.md`.

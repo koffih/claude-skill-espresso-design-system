@@ -45,7 +45,7 @@ export function CommandSearch({ items = [], itemsHeading = "Records", placeholde
         className="h-8 w-full min-w-0 max-w-72 justify-start gap-2 bg-surface-gray-1 px-2.5 font-normal text-muted-foreground sm:w-72">
         <SearchIcon />
         <span className="truncate">{placeholder}</span>
-        <kbd className="ml-auto hidden rounded border bg-background px-1.5 text-[11px] text-ink-gray-5 sm:inline">Ctrl K</kbd>
+        <kbd className="ml-auto hidden rounded border bg-background px-1.5 text-[11px] text-muted-foreground sm:inline">Ctrl K</kbd>
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen} title="Search" description={placeholder}>
         <Command>

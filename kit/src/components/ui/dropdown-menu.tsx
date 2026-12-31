@@ -49,8 +49,15 @@ function DropdownMenuContent({
 }
 
 function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
-  return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
+  return (
+    <InMenuGroup.Provider value={true}>
+      <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
+    </InMenuGroup.Provider>
+  )
 }
+
+// Base UI throws when a GroupLabel sits outside a Group. A heading alone becomes a plain div.
+const InMenuGroup = React.createContext(false)
 
 function DropdownMenuLabel({
   className,
@@ -59,15 +66,16 @@ function DropdownMenuLabel({
 }: MenuPrimitive.GroupLabel.Props & {
   inset?: boolean
 }) {
+  const Label = React.useContext(InMenuGroup) ? MenuPrimitive.GroupLabel : "div"
   return (
-    <MenuPrimitive.GroupLabel
+    <Label
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn(
         "px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7",
         className
       )}
-      {...props}
+      {...(props as React.ComponentProps<"div">)}
     />
   )
 }

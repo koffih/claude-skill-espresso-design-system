@@ -14,7 +14,7 @@ export function AppShell({ sidebar, search, actions, defaultOpen = true, childre
   return (
     <SidebarProvider defaultOpen={defaultOpen}>
       {sidebar}
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <header className="sticky top-0 z-20 flex h-12 shrink-0 items-center gap-2 border-b bg-background/95 px-3 backdrop-blur supports-[backdrop-filter]:bg-background/80">
           <SidebarTrigger aria-label="Show or hide the menu" />
           <Separator orientation="vertical" className="mx-1 h-5" />
